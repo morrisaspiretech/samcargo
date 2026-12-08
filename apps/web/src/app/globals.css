@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+}
+
+@layer utilities {
+  .container-samkn {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-interactive {
+    @apply rounded-2xl border border-[#D8E0EB] bg-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#F2A900]/70 hover:shadow-lg;
+  }
+
+  .btn-tactile {
+    @apply transition-all duration-200 ease-out active:scale-[0.98];
+  }
+}
+
+/* Brand top loader spinner polish */
+#nprogress .spinner {
+  top: 14px !important;
+  right: 16px !important;
+}
+#nprogress .spinner-icon {
+  border-top-color: #F2A900 !important;
+  border-left-color: #F2A900 !important;
+}

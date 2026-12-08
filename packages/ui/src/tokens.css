@@ -1,0 +1,52 @@
+:root {
+  --brand-navy: #0B2348;
+  --brand-gold: #F2A900;
+  --brand-gold-hover: #D99600;
+  --deep-navy: #071A35;
+  --surface-white: #FFFFFF;
+  --surface-cool: #F2F5F9;
+  --border-subtle: #D8E0EB;
+  --ink-body: #202A36;
+  --ink-muted: #4E5968;
+  --status-success: #176B45;
+  --status-success-bg: #ECFDF3;
+  --status-error: #B42318;
+  --status-error-bg: #FEF3F2;
+  --status-warn: #8A5300;
+  --status-warn-bg: #FFF9EB;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--surface-white);
+  color: var(--ink-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-gold);
+  outline-offset: 2px;
+}
