@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 export interface JourneyStage {
   title: string;
@@ -33,11 +33,21 @@ export function InteractiveJourneySpotlight({ stages }: { stages: JourneyStage[]
   const current = stages[activeIndex] ?? stages[0];
   if (!current) return null;
 
+  function goPrev() {
+    setActiveIndex((prev) => (prev - 1 + stages.length) % stages.length);
+    setPaused(true);
+  }
+
+  function goNext() {
+    setActiveIndex((prev) => (prev + 1) % stages.length);
+    setPaused(true);
+  }
+
   return (
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="space-y-4"
+      className="space-y-3.5"
     >
       {/* Active Stage Spotlight */}
       <div className="rounded-2xl border border-white/15 bg-[#071A35]/85 p-6 text-white backdrop-blur-md transition-all duration-300">
@@ -49,7 +59,7 @@ export function InteractiveJourneySpotlight({ stages }: { stages: JourneyStage[]
             <h2 className="text-lg font-bold text-white sm:text-xl">{current.title}</h2>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/quote"
               className="group inline-flex items-center gap-1.5 border-b-2 border-[#F2A900] pb-0.5 text-xs font-bold text-white hover:text-[#F2A900]"
@@ -60,18 +70,37 @@ export function InteractiveJourneySpotlight({ stages }: { stages: JourneyStage[]
                 aria-hidden="true"
               />
             </Link>
-            <button
-              type="button"
-              aria-label={paused ? "Resume automatic stage cycle" : "Pause automatic stage cycle"}
-              onClick={() => setPaused((p) => !p)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-300 hover:border-[#F2A900] hover:text-[#F2A900]"
-            >
-              {paused ? (
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Previous clearing stage"
+                onClick={goPrev}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 hover:border-[#F2A900] hover:text-[#F2A900]"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label={paused ? "Resume automatic stage cycle" : "Pause automatic stage cycle"}
+                onClick={() => setPaused((p) => !p)}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 hover:border-[#F2A900] hover:text-[#F2A900]"
+              >
+                {paused ? (
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                aria-label="Next clearing stage"
+                onClick={goNext}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 hover:border-[#F2A900] hover:text-[#F2A900]"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -102,22 +131,30 @@ export function InteractiveJourneySpotlight({ stages }: { stages: JourneyStage[]
                 setActiveIndex(idx);
                 setPaused(true);
               }}
-              className={`btn-tactile flex flex-col items-start rounded-xl border p-3 text-left transition-all duration-300 ${
+              className={`btn-tactile group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all duration-300 ${
                 isActive
                   ? "border-[#F2A900] bg-[#F2A900] text-[#0B2348] shadow-lg"
-                  : "border-white/20 bg-[#071A35]/75 text-white backdrop-blur-md hover:border-[#F2A900]/70 hover:bg-[#0B2348]/90"
+                  : "border-white/20 bg-[#071A35]/80 text-white backdrop-blur-md hover:border-[#F2A900]/70 hover:bg-[#0B2348]/95"
               }`}
             >
-              <span
-                className={`font-mono text-xs font-bold ${
-                  isActive ? "text-[#0B2348]" : "text-[#F2A900]"
-                }`}
-              >
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <span className="mt-1 line-clamp-2 text-xs font-bold leading-snug">
-                {stage.title}
-              </span>
+              <div className="flex w-full items-center justify-between gap-2">
+                <span
+                  className={`font-mono text-xs font-bold ${
+                    isActive ? "text-[#0B2348]" : "text-[#F2A900]"
+                  }`}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <ArrowRight
+                  className={`h-3 w-3 transition-transform ${
+                    isActive
+                      ? "text-[#0B2348]"
+                      : "text-white/30 group-hover:text-[#F2A900] group-hover:translate-x-0.5"
+                  }`}
+                  aria-hidden="true"
+                />
+              </div>
+              <span className="mt-1.5 text-xs font-bold leading-snug">{stage.title}</span>
             </button>
           );
         })}

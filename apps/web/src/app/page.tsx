@@ -125,11 +125,11 @@ export default async function HomePage() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071A35]/92 via-[#0B2348]/60 to-[#071A35]/10" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#071A35]/90 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071A35]/95 via-[#071A35]/82 to-[#071A35]/30" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#071A35]/95 to-transparent" />
         </div>
 
-        <div className="container-samkn relative z-10 pb-8 pt-10 sm:pb-12 sm:pt-14 lg:pt-16">
+        <div className="container-samkn relative z-10 pb-10 pt-10 sm:pb-12 sm:pt-14 lg:pt-16">
           <div className="max-w-xl lg:max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#F2A900]" aria-hidden="true" />
@@ -183,29 +183,25 @@ export default async function HomePage() {
           <div className="mt-10">
             <InteractiveServiceSpotlight items={spotlightItems} variant="hero" />
           </div>
-
-          <p className="mt-3 text-right text-[11px] text-slate-300/80">
-            Illustrative maritime port visual — {config.locationLabel}
-          </p>
         </div>
       </section>
 
       {/* 2. Trust & Clarity Strip */}
-      <section aria-label="Key company facts" className="relative z-10 border-t border-white/10 bg-[#0B2348] py-3.5 text-white">
-        <div className="container-samkn grid grid-cols-2 gap-3 text-xs font-medium sm:text-sm lg:grid-cols-4">
-          <div className="flex items-center gap-2">
+      <section aria-label="Key company facts" className="relative z-10 border-t border-white/15 bg-[#0B2348] py-4 text-white">
+        <div className="container-samkn grid grid-cols-1 gap-3 text-xs font-medium sm:grid-cols-2 sm:text-sm lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15">
+          <div className="flex items-center gap-2.5 lg:pr-5">
             <MapPin className="h-4 w-4 shrink-0 text-[#F2A900]" aria-hidden="true" />
             <span>Based in {config.locationLabel}</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5 lg:px-5">
             <Ship className="h-4 w-4 shrink-0 text-[#F2A900]" aria-hidden="true" />
             <span>Clearing &amp; Forwarding</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5 lg:px-5">
             <Phone className="h-4 w-4 shrink-0 text-[#F2A900]" aria-hidden="true" />
             <span>Direct Line: {config.phoneDisplay}</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5 lg:pl-5">
             <ClipboardCheck className="h-4 w-4 shrink-0 text-[#F2A900]" aria-hidden="true" />
             <span>Pre-Arrival Document Checks</span>
           </div>

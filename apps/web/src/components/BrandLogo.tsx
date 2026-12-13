@@ -6,15 +6,19 @@ export function BrandLogo({ variant = "light" }: { variant?: "light" | "dark" })
   const subText = variant === "dark" ? "text-slate-300" : "text-[#4E5968]";
 
   return (
-    <span className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap">
-      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-[#D8E0EB]/70">
+    <span className="inline-flex shrink-0 items-center gap-3 whitespace-nowrap">
+      <span
+        className={`relative inline-flex h-11 w-12 shrink-0 items-center justify-center overflow-hidden ${
+          variant === "dark" ? "rounded-lg bg-white px-0.5" : ""
+        }`}
+      >
         <Image
           src="/images/samkn-logo-emblem.png"
           alt="SAM KN CARGO emblem"
-          width={88}
-          height={88}
+          width={96}
+          height={96}
           priority
-          className="h-full w-full object-contain"
+          className="h-full w-full scale-125 object-contain"
         />
       </span>
       <span className="flex flex-col leading-none">
