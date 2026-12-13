@@ -54,12 +54,10 @@ export function PageHeroBanner({
           </nav>
         ) : null}
 
-        <div className="flex items-center gap-2.5">
-          <span className="h-1 w-8 rounded-full bg-[#F2A900]" aria-hidden="true" />
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F2A900]">
-            {eyebrow}
-          </span>
-        </div>
+        <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+          <span className="h-2 w-2 rounded-full bg-[#F2A900]" aria-hidden="true" />
+          {eyebrow}
+        </p>
 
         <h1 className="mt-2.5 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
           {title}

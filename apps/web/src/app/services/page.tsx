@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Anchor, ArrowRight, Check, FileCheck2, Globe2, Phone, Ship, Truck } from "lucide-react";
 import { fetchPublicSiteConfig } from "@/lib/site-config";
 import { SERVICE_DEFINITIONS } from "@/lib/services-data";
+import { SERVICE_MEDIA } from "@/lib/visuals";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import {
   InteractiveServiceSpotlight,
@@ -90,57 +92,94 @@ export default async function ServicesPage() {
         <InteractiveServiceSpotlight items={spotlightItems} variant="page" />
       </PageHeroBanner>
 
-      <section className="relative z-10 bg-[#F2F5F9] py-12 sm:py-14">
+      <section className="relative z-10 bg-[#F2F5F9] py-12 sm:py-16">
         <div className="container-samkn grid grid-cols-1 gap-6 md:grid-cols-2">
-          {activeServices.map((service) => {
+          {activeServices.map((service, idx) => {
             const Icon = SERVICE_ICONS[service.slug] ?? FileCheck2;
+            const media = SERVICE_MEDIA[service.slug] ?? {
+              image: "/images/gateway-kilindini-port.jpg",
+              alt: service.h1,
+              badge: "Mombasa, Kenya",
+            };
+            const isFeatureWide =
+              activeServices.length % 2 === 1 && idx === activeServices.length - 1;
+
             return (
               <article
                 key={service.slug}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D8E0EB] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F2A900] hover:shadow-xl"
+                className={`group flex overflow-hidden rounded-2xl border border-[#D8E0EB] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F2A900] hover:shadow-xl ${
+                  isFeatureWide
+                    ? "flex-col md:col-span-2 lg:flex-row"
+                    : "flex-col justify-between"
+                }`}
               >
-                <div className="p-6 sm:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2348] text-[#F2A900] transition-colors group-hover:bg-[#F2A900] group-hover:text-[#0B2348]">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
+                <div
+                  className={`relative overflow-hidden bg-[#071A35] ${
+                    isFeatureWide ? "h-56 w-full lg:h-auto lg:w-[42%] shrink-0" : "h-52 w-full"
+                  }`}
+                >
+                  <Image
+                    src={media.image}
+                    alt={media.alt}
+                    fill
+                    sizes={
+                      isFeatureWide
+                        ? "(max-width: 1024px) 100vw, 42vw"
+                        : "(max-width: 768px) 100vw, 50vw"
+                    }
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071A35]/90 via-[#071A35]/35 to-transparent" />
+                  <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#071A35]/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#F2A900]" aria-hidden="true" />
+                      {media.badge}
                     </span>
-                    <span className="rounded-full bg-[#F2F5F9] px-3 py-1 text-xs font-semibold text-[#4E5968]">
-                      Mombasa, Kenya
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#F2A900] backdrop-blur-md">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
-                  <h2 className="mt-4 text-xl font-bold text-[#0B2348]">{service.h1}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4E5968]">{service.intro}</p>
-
-                  <ul className="mt-4 space-y-2 text-sm text-[#202A36]">
-                    {service.included.slice(0, 3).map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#176B45]"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="absolute bottom-4 left-5 right-5">
+                    <h2 className="text-xl font-bold text-white drop-shadow-sm">{service.h1}</h2>
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6ECF4] bg-[#F8FAFC] px-6 py-4">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group/link inline-flex items-center gap-1.5 text-sm font-bold text-[#0B2348] hover:text-[#D99600]"
-                  >
-                    View Scope &amp; Documents
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                  <Link
-                    href={`/quote?service=${service.serviceType}`}
-                    className="btn-tactile rounded-md bg-[#F2A900] px-3.5 py-2 text-xs font-bold text-[#0B2348] hover:bg-[#D99600]"
-                  >
-                    Quote This Service
-                  </Link>
+                <div className="flex flex-1 flex-col justify-between">
+                  <div className="p-6 sm:p-7">
+                    <p className="text-sm leading-relaxed text-[#4E5968]">{service.intro}</p>
+
+                    <ul className="mt-4 space-y-2 border-t border-[#E6ECF4] pt-4 text-sm text-[#202A36]">
+                      {service.included.slice(0, 3).map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#176B45]"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6ECF4] bg-[#F8FAFC] px-6 py-4">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="group/link inline-flex items-center gap-1.5 text-sm font-bold text-[#0B2348] hover:text-[#D99600]"
+                    >
+                      View Scope &amp; Documents
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                    <Link
+                      href={`/quote?service=${service.serviceType}`}
+                      className="btn-tactile inline-flex items-center gap-1.5 rounded-lg bg-[#F2A900] px-4 py-2 text-xs font-bold text-[#0B2348] hover:bg-[#D99600]"
+                    >
+                      Quote This Service
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             );
