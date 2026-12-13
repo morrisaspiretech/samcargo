@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Phone } from "lucide-react";
 import { fetchPublicArticles, fetchPublicSiteConfig } from "@/lib/site-config";
-import { ARTICLE_MEDIA } from "@/lib/visuals";
+import { getArticleMedia } from "@/lib/visuals";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default async function ResourcesPage() {
         <div className="container-samkn max-w-5xl space-y-12">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {articles.map((article, idx) => {
-              const media = ARTICLE_MEDIA[idx % ARTICLE_MEDIA.length]!;
+              const media = getArticleMedia(article.slug, idx);
               return (
                 <article
                   key={article.slug}

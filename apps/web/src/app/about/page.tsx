@@ -70,7 +70,7 @@ export default async function AboutPage() {
                   alt="Mombasa customs and clearing specialists reviewing cargo documentation"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover object-center opacity-40"
+                  className="object-cover object-[50%_20%] opacity-40"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071A35] via-[#071A35]/85 to-[#071A35]/45" />
               </div>

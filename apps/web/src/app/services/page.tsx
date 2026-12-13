@@ -127,15 +127,17 @@ export default async function ServicesPage() {
                         ? "(max-width: 1024px) 100vw, 42vw"
                         : "(max-width: 768px) 100vw, 50vw"
                     }
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
+                      media.imagePosition ?? "object-center"
+                    }`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071A35]/90 via-[#071A35]/35 to-transparent" />
                   <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#071A35]/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#071A35]/65 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#F2A900]" aria-hidden="true" />
                       {media.badge}
                     </span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#F2A900] backdrop-blur-md">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#071A35]/70 text-[#F2A900] backdrop-blur-md">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>

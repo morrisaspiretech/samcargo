@@ -18,7 +18,7 @@ import {
 import { buildWhatsAppUrl } from "@samkn/shared";
 import { fetchPublicArticles, fetchPublicSiteConfig } from "@/lib/site-config";
 import { SERVICE_DEFINITIONS } from "@/lib/services-data";
-import { ARTICLE_MEDIA, SERVICE_MEDIA } from "@/lib/visuals";
+import { SERVICE_MEDIA, getArticleMedia } from "@/lib/visuals";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { CargoPreparationExplorer } from "@/components/CargoPreparationExplorer";
 import {
@@ -272,18 +272,20 @@ export default async function HomePage() {
                             ? "(max-width: 1024px) 100vw, 42vw"
                             : "(max-width: 768px) 100vw, 50vw"
                         }
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
+                          media.imagePosition ?? "object-center"
+                        }`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#071A35]/90 via-[#071A35]/35 to-transparent" />
                       <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#071A35]/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#071A35]/65 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
                           <span
                             className="h-1.5 w-1.5 rounded-full bg-[#F2A900]"
                             aria-hidden="true"
                           />
                           {media.badge}
                         </span>
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#F2A900] backdrop-blur-md">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#071A35]/70 text-[#F2A900] backdrop-blur-md">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
                       </div>
@@ -460,7 +462,7 @@ export default async function HomePage() {
                   alt="Kenyan customs and logistics specialists reviewing shipment checklists in Mombasa"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-[50%_18%] transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071A35] via-[#071A35]/35 to-transparent" />
                 <div className="absolute left-4 top-4">
@@ -603,7 +605,7 @@ export default async function HomePage() {
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {articles.slice(0, 3).map((article, idx) => {
-              const media = ARTICLE_MEDIA[idx % ARTICLE_MEDIA.length]!;
+              const media = getArticleMedia(article.slug, idx);
               return (
                 <ScrollReveal key={article.slug} delayMs={idx * 60}>
                   <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D8E0EB] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F2A900] hover:shadow-xl">
