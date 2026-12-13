@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CargoPreparationExplorer } from "@/components/CargoPreparationExplorer";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import {
@@ -116,7 +116,7 @@ export default function HowItWorksPage() {
                   <div>
                     <div className="h-1 w-full bg-[#0B2348]/10 transition-colors group-hover:bg-[#F2A900]" />
                     <div className="p-6">
-                      <div className="flex items-center justify-between gap-3">
+                      <div>
                         <span className="inline-flex items-center gap-2 rounded-full bg-[#F2F5F9] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0B2348]">
                           <span
                             className="h-1.5 w-1.5 rounded-full bg-[#F2A900]"
@@ -124,17 +124,16 @@ export default function HowItWorksPage() {
                           />
                           Stage 0{idx + 1}
                         </span>
-                        <span className="font-mono text-2xl font-extrabold text-[#0B2348]/15 transition-colors group-hover:text-[#F2A900]">
-                          0{idx + 1}
-                        </span>
                       </div>
                       <h3 className="mt-4 text-base font-bold text-[#0B2348]">{step.title}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-[#4E5968]">{step.detail}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 border-t border-[#E6ECF4] bg-[#F8FAFC] px-6 py-3 text-xs font-medium text-[#176B45]">
-                    <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{step.keyCheck}</span>
+                  <div className="border-t border-[#E6ECF4] bg-[#F8FAFC] px-6 py-3.5 text-xs text-[#202A36]">
+                    <span className="font-bold uppercase tracking-wider text-[#0B2348]">
+                      Key Check:{" "}
+                    </span>
+                    <span className="text-[#4E5968]">{step.keyCheck}</span>
                   </div>
                 </li>
               ))}
@@ -171,13 +170,10 @@ export default function HowItWorksPage() {
                   key={step.title}
                   className="group overflow-hidden rounded-2xl border border-[#D8E0EB] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F2A900] hover:shadow-lg"
                 >
-                  <div className="flex items-center justify-between">
+                  <div>
                     <span className="inline-flex items-center gap-2 rounded-full bg-[#FEF7E0] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0B2348]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#F2A900]" aria-hidden="true" />
                       Export 0{idx + 1}
-                    </span>
-                    <span className="font-mono text-xl font-extrabold text-[#0B2348]/15 transition-colors group-hover:text-[#F2A900]">
-                      0{idx + 1}
                     </span>
                   </div>
                   <h3 className="mt-4 text-base font-bold text-[#0B2348]">{step.title}</h3>

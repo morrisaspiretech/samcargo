@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 
 export interface JourneyStage {
   title: string;
@@ -77,9 +77,9 @@ export function InteractiveJourneySpotlight({ stages }: { stages: JourneyStage[]
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center">
           <p className="text-sm leading-relaxed text-slate-200 md:col-span-7">{current.detail}</p>
-          <div className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/5 p-3.5 text-xs text-slate-200 md:col-span-5">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#F2A900]" aria-hidden="true" />
-            <span>{current.keyCheck}</span>
+          <div className="border-l-2 border-[#F2A900] pl-4 text-xs text-slate-200 md:col-span-5">
+            <p className="font-bold uppercase tracking-wider text-[#F2A900]">Key Check</p>
+            <p className="mt-1 leading-relaxed">{current.keyCheck}</p>
           </div>
         </div>
       </div>

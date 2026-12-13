@@ -753,12 +753,21 @@ export function QuoteForm({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#D8E0EB] bg-white p-6">
+        <div className="rounded-2xl border border-[#D8E0EB] bg-white p-6 shadow-sm">
           <h2 className="text-base font-bold text-[#0B2348]">What Happens After Submission</h2>
-          <ol className="mt-3 space-y-2.5 text-sm text-[#202A36]">
-            <li>1. You receive a unique enquiry reference immediately on screen.</li>
-            <li>2. Our team reviews your cargo description, mode, and documents available.</li>
-            <li>3. We contact you to clarify any missing inputs and outline scope and next steps.</li>
+          <ol className="mt-4 divide-y divide-[#EEF2F7] border-t border-[#EEF2F7] text-sm text-[#202A36]">
+            <li className="flex items-baseline gap-3 py-2.5">
+              <span className="font-mono text-xs font-bold text-[#F2A900]">01</span>
+              <span>You receive a unique enquiry reference immediately on screen.</span>
+            </li>
+            <li className="flex items-baseline gap-3 py-2.5">
+              <span className="font-mono text-xs font-bold text-[#F2A900]">02</span>
+              <span>Our team reviews your cargo description, mode, and documents available.</span>
+            </li>
+            <li className="flex items-baseline gap-3 py-2.5">
+              <span className="font-mono text-xs font-bold text-[#F2A900]">03</span>
+              <span>We contact you to clarify any missing inputs and outline scope and next steps.</span>
+            </li>
           </ol>
         </div>
       </aside>

@@ -7,13 +7,10 @@ import {
   Anchor,
   ArrowRight,
   Box,
-  Check,
-  FileCheck2,
   Package,
   Phone,
   Plane,
   Scale,
-  ShieldCheck,
   TrainFront,
   Truck,
 } from "lucide-react";
@@ -235,11 +232,11 @@ export function CargoPreparationExplorer() {
                   {/* Body */}
                   <div className="p-5">
                     <p className="text-sm leading-relaxed text-[#4E5968]">{gw.summary}</p>
-                    <ul className="mt-4 space-y-2 border-t border-[#E6ECF4] pt-4 text-xs text-[#202A36]">
+                    <ul className="mt-4 divide-y divide-[#EEF2F7] border-t border-[#EEF2F7] text-xs leading-relaxed text-[#202A36]">
                       {gw.notes.map((note) => (
-                        <li key={note} className="flex items-start gap-2">
-                          <Check
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#176B45]"
+                        <li key={note} className="flex items-start gap-2.5 py-2.5">
+                          <span
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F2A900]"
                             aria-hidden="true"
                           />
                           <span>{note}</span>
@@ -354,20 +351,19 @@ export function CargoPreparationExplorer() {
                   <p className="mt-5 text-xs font-bold uppercase tracking-wider text-[#4E5968]">
                     Typical Pre-Arrival Details &amp; Documents
                   </p>
-                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {activeCargo.checklist.map((doc) => (
-                      <div
+                  <ol className="mt-3 grid grid-cols-1 gap-x-6 divide-y divide-[#EEF2F7] border-y border-[#EEF2F7] sm:grid-cols-2">
+                    {activeCargo.checklist.map((doc, docIdx) => (
+                      <li
                         key={doc}
-                        className="flex items-start gap-2.5 rounded-xl border border-[#E6ECF4] bg-[#F8FAFC] p-3 text-xs font-medium text-[#202A36]"
+                        className="flex items-baseline gap-3 py-3 text-xs font-medium text-[#202A36]"
                       >
-                        <FileCheck2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#F2A900]"
-                          aria-hidden="true"
-                        />
+                        <span className="font-mono text-[11px] font-bold text-[#F2A900]">
+                          0{docIdx + 1}
+                        </span>
                         <span>{doc}</span>
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ol>
                 </div>
               </div>
 
@@ -464,31 +460,31 @@ export function CargoPreparationExplorer() {
                 <h3 className="mt-3 text-xl font-bold text-white">
                   How to Compare Clearing Quotes Fairly
                 </h3>
-                <ul className="mt-4 space-y-3 text-xs leading-relaxed text-slate-200">
-                  <li className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F2A900]" aria-hidden="true" />
+                <ol className="mt-4 space-y-3 text-xs leading-relaxed text-slate-200">
+                  <li className="flex items-baseline gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                    <span className="font-mono text-xs font-bold text-[#F2A900]">01</span>
                     <span>
                       <strong className="text-white">Match Incoterms (EXW / FOB / CIF):</strong>{" "}
                       Confirm whether origin pickup and sea/air freight are included or if the
                       supplier pays up to Mombasa.
                     </span>
                   </li>
-                  <li className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F2A900]" aria-hidden="true" />
+                  <li className="flex items-baseline gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                    <span className="font-mono text-xs font-bold text-[#F2A900]">02</span>
                     <span>
                       <strong className="text-white">Separate Duties From Service Fees:</strong> KRA
                       duties, VAT, IDF, and RDL depend on HS code and assessed customs value.
                     </span>
                   </li>
-                  <li className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F2A900]" aria-hidden="true" />
+                  <li className="flex items-baseline gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                    <span className="font-mono text-xs font-bold text-[#F2A900]">03</span>
                     <span>
                       <strong className="text-white">Carrier Tracking ≠ Port Release:</strong>{" "}
                       Vessel arrival on carrier tracking does not mean KRA and terminal release are
                       complete.
                     </span>
                   </li>
-                </ul>
+                </ol>
               </div>
 
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 bg-white/5 px-6 py-4 backdrop-blur-md">

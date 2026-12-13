@@ -5,7 +5,6 @@ import {
   ArrowRight,
   BookOpen,
   Briefcase,
-  Check,
   ClipboardCheck,
   FileCheck2,
   FileText,
@@ -305,20 +304,19 @@ export default async function HomePage() {
                           {service.shortSummary}
                         </p>
 
-                        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                          {service.included.slice(0, 2).map((item) => (
-                            <div
+                        <ul className="mt-5 divide-y divide-[#EEF2F7] border-t border-[#EEF2F7]">
+                          {service.included.slice(0, 2).map((item, itemIdx) => (
+                            <li
                               key={item}
-                              className="flex items-start gap-2 rounded-xl bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#202A36]"
+                              className="flex items-baseline gap-3 py-2.5 text-xs leading-relaxed text-[#202A36]"
                             >
-                              <Check
-                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#176B45]"
-                                aria-hidden="true"
-                              />
-                              <span className="line-clamp-2">{item}</span>
-                            </div>
+                              <span className="font-mono text-[11px] font-bold text-[#F2A900]">
+                                0{itemIdx + 1}
+                              </span>
+                              <span>{item}</span>
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6ECF4] bg-[#F8FAFC] px-6 py-4">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Anchor, ArrowRight, Check, FileCheck2, Globe2, Phone, Ship, Truck } from "lucide-react";
+import { Anchor, ArrowRight, FileCheck2, Globe2, Phone, Ship, Truck } from "lucide-react";
 import { fetchPublicSiteConfig } from "@/lib/site-config";
 import { SERVICE_DEFINITIONS } from "@/lib/services-data";
 import { SERVICE_MEDIA } from "@/lib/visuals";
@@ -148,13 +148,12 @@ export default async function ServicesPage() {
                   <div className="p-6 sm:p-7">
                     <p className="text-sm leading-relaxed text-[#4E5968]">{service.intro}</p>
 
-                    <ul className="mt-4 space-y-2 border-t border-[#E6ECF4] pt-4 text-sm text-[#202A36]">
-                      {service.included.slice(0, 3).map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#176B45]"
-                            aria-hidden="true"
-                          />
+                    <ul className="mt-5 divide-y divide-[#EEF2F7] border-t border-[#EEF2F7] text-sm text-[#202A36]">
+                      {service.included.slice(0, 3).map((item, itemIdx) => (
+                        <li key={item} className="flex items-baseline gap-3 py-2.5 text-xs leading-relaxed">
+                          <span className="font-mono text-[11px] font-bold text-[#F2A900]">
+                            0{itemIdx + 1}
+                          </span>
                           <span>{item}</span>
                         </li>
                       ))}

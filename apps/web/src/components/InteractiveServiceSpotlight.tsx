@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 
 export interface SpotlightServiceItem {
   slug: string;
@@ -97,10 +97,13 @@ export function InteractiveServiceSpotlight({
             <p className="text-sm leading-relaxed text-slate-200 md:col-span-6">
               {active.shortSummary}
             </p>
-            <ul className="space-y-1.5 text-xs text-slate-200 md:col-span-4">
+            <ul className="space-y-2 text-xs text-slate-200 md:col-span-4">
               {active.included.slice(0, 2).map((inc) => (
                 <li key={inc} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2A900]" aria-hidden="true" />
+                  <span
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F2A900]"
+                    aria-hidden="true"
+                  />
                   <span>{inc}</span>
                 </li>
               ))}
