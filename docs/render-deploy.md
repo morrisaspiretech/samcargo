@@ -14,15 +14,16 @@ A [`render.yaml`](../render.yaml) blueprint is included at the repository root.
 ### Option A: Blueprint Deploy (Recommended)
 1. In the Render Dashboard, click **New + -> Blueprint**.
 2. Connect `morrisaspiretech/samcargo` (branch `main`).
-3. Render reads `render.yaml` and configures `sam-kn-cargo-web` automatically.
+3. Render reads `render.yaml` and configures `samcargo` (`https://samcargo.onrender.com`) automatically.
 
 ### Option B: Manual Static Site Setup
+- **Name:** `samcargo`
 - **Service Type:** Static Site
 - **Branch:** `main`
 - **Root Directory:** *(leave blank — monorepo root)*
 - **Build Command:**
   ```bash
-  corepack enable && pnpm install --frozen-lockfile && pnpm --filter @samkn/web build:static
+  pnpm install --frozen-lockfile && pnpm run build:static
   ```
 - **Publish Directory:**
   ```text
@@ -31,7 +32,7 @@ A [`render.yaml`](../render.yaml) blueprint is included at the repository root.
 - **Environment Variables:**
   - `NODE_VERSION` = `22`
   - `STATIC_EXPORT` = `true`
-  - `NEXT_PUBLIC_SITE_URL` = your Render static URL (e.g. `https://sam-kn-cargo-web.onrender.com`)
+  - `NEXT_PUBLIC_SITE_URL` = `https://samcargo.onrender.com`
   - Optional: `NEXT_PUBLIC_API_URL` if you later host `@samkn/api` separately and want static forms to post to it.
 
 > **Note on Static Forms:** While hosted statically without `NEXT_PUBLIC_API_URL` / `@samkn/api`, interactive forms remain accessible and clearly instruct visitors to call `0797577032` or message via WhatsApp.

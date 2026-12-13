@@ -5,9 +5,9 @@
 
 services:
   - type: web
-    name: sam-kn-cargo-web
+    name: samcargo
     runtime: static
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @samkn/web build:static
+    buildCommand: pnpm install --frozen-lockfile && pnpm run build:static
     staticPublishPath: apps/web/out
     envVars:
       - key: NODE_VERSION
@@ -15,7 +15,7 @@ services:
       - key: STATIC_EXPORT
         value: "true"
       - key: NEXT_PUBLIC_SITE_URL
-        value: https://sam-kn-cargo-web.onrender.com
+        value: https://samcargo.onrender.com
     headers:
       - path: /*
         name: X-Content-Type-Options
