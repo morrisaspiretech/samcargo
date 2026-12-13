@@ -1,14 +1,7 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import {
-  CARGO_TYPES,
-  SERVICE_TYPES,
-  TRANSPORT_MODES,
-  type CargoType,
-  type ServiceType,
-  type TransportMode,
-} from "@samkn/contracts";
 import { fetchPublicSiteConfig } from "@/lib/site-config";
-import { QuoteForm } from "@/components/QuoteForm";
+import { QuoteFormClient } from "@/components/QuoteFormClient";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const metadata: Metadata = {
@@ -17,27 +10,8 @@ export const metadata: Metadata = {
     "Request a clearing, freight forwarding, or logistics quotation from SAM KN CARGO in Mombasa, Kenya.",
 };
 
-export default async function QuotePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string; cargo?: string; mode?: string }>;
-}) {
-  const [config, resolvedParams] = await Promise.all([
-    fetchPublicSiteConfig(),
-    searchParams,
-  ]);
-
-  const requestedService = resolvedParams.service as ServiceType | undefined;
-  const validService =
-    requestedService && SERVICE_TYPES.includes(requestedService) ? requestedService : undefined;
-
-  const requestedCargo = resolvedParams.cargo as CargoType | undefined;
-  const validCargo =
-    requestedCargo && CARGO_TYPES.includes(requestedCargo) ? requestedCargo : undefined;
-
-  const requestedMode = resolvedParams.mode as TransportMode | undefined;
-  const validMode =
-    requestedMode && TRANSPORT_MODES.includes(requestedMode) ? requestedMode : undefined;
+export default async function QuotePage() {
+  const config = await fetchPublicSiteConfig();
 
   return (
     <>
@@ -50,12 +24,15 @@ export default async function QuotePage({
 
       <div className="relative z-10 bg-[#F2F5F9] py-10 sm:py-12">
         <div className="container-samkn">
-          <QuoteForm
-            config={config}
-            defaultService={validService}
-            defaultCargo={validCargo}
-            defaultMode={validMode}
-          />
+          <Suspense
+            fallback={
+              <div className="rounded-xl border border-[#D8E0EB] bg-white p-8 text-sm text-[#4E5968]">
+                Loading quote form...
+              </div>
+            }
+          >
+            <QuoteFormClient config={config} />
+          </Suspense>
         </div>
       </div>
     </>

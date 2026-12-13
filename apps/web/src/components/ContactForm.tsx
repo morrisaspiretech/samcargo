@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { CreateContactSchema, type SiteSettingsPublic } from "@samkn/contracts";
 import { CheckCircle2, AlertCircle } from "lucide-react";
+import { apiUrl } from "@/lib/api-url";
 
 export function ContactForm({ config }: { config: SiteSettingsPublic }) {
   const [name, setName] = useState("");
@@ -43,12 +44,12 @@ export function ContactForm({ config }: { config: SiteSettingsPublic }) {
     setFieldErrors({});
 
     try {
-      const res = await fetch("/api/v1/contact", {
+      const res = await fetch(apiUrl("/api/v1/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-      const body = (await res.json()) as {
+      const body = (await res.json().catch(() => ({}))) as {
         publicReference?: string;
         error?: string;
         fieldErrors?: Record<string, string[]>;
@@ -56,7 +57,11 @@ export function ContactForm({ config }: { config: SiteSettingsPublic }) {
 
       if (!res.ok) {
         if (body.fieldErrors) setFieldErrors(body.fieldErrors);
-        setError(body.error ?? `Unable to send message. Please call ${config.phoneDisplay}.`);
+        const fallbackNote =
+          res.status === 404 || res.status === 405
+            ? `Online contact forms require our backend API service. Please call ${config.phoneDisplay} or use WhatsApp for Mombasa assistance.`
+            : `Unable to send message. Please call ${config.phoneDisplay}.`;
+        setError(body.error ?? fallbackNote);
         return;
       }
 

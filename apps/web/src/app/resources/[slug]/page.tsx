@@ -5,11 +5,16 @@ import { ArrowRight, BookOpen, Calendar, ExternalLink, Phone, UserCheck } from "
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@samkn/seo";
 import { formatNairobiDateTime } from "@samkn/shared";
 import {
+  FALLBACK_ARTICLES,
   fetchPublicArticleBySlug,
   fetchPublicSiteConfig,
   SITE_URL,
 } from "@/lib/site-config";
 import { JsonLd } from "@/components/JsonLd";
+
+export function generateStaticParams() {
+  return FALLBACK_ARTICLES.map((a) => ({ slug: a.slug }));
+}
 
 export async function generateMetadata({
   params,

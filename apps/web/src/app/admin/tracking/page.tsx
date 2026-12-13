@@ -8,6 +8,7 @@ import {
   type TrackingStage,
 } from "@samkn/contracts";
 import { formatNairobiDateTime } from "@samkn/shared";
+import { apiUrl } from "@/lib/api-url";
 
 interface TrackingRow {
   id: string;
@@ -29,7 +30,7 @@ function TrackingManagerContent() {
   const [notes, setNotes] = useState("");
 
   async function load() {
-    const res = await fetch("/api/v1/admin/tracking", { credentials: "include" });
+    const res = await fetch(apiUrl("/api/v1/admin/tracking"), { credentials: "include" });
     if (res.ok) {
       const body = (await res.json()) as { items: TrackingRow[] };
       setItems(body.items);
@@ -42,7 +43,7 @@ function TrackingManagerContent() {
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
-    const res = await fetch("/api/v1/admin/tracking", {
+    const res = await fetch(apiUrl("/api/v1/admin/tracking"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -65,7 +66,7 @@ function TrackingManagerContent() {
   }
 
   async function handleStageUpdate(id: string, nextStatus: TrackingStage) {
-    await fetch(`/api/v1/admin/tracking/${id}`, {
+    await fetch(apiUrl(`/api/v1/admin/tracking/${id}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       credentials: "include",

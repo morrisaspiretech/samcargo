@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { apiUrl } from "@/lib/api-url";
 
 export interface AdminUserInfo {
   id: string;
@@ -32,7 +33,7 @@ export function AdminShell({
 
   useEffect(() => {
     let active = true;
-    fetch("/api/v1/auth/me", { credentials: "include" })
+    fetch(apiUrl("/api/v1/auth/me"), { credentials: "include" })
       .then(async (res) => {
         if (!res.ok) {
           router.replace("/admin/login");
@@ -53,7 +54,7 @@ export function AdminShell({
   }, [router]);
 
   async function handleLogout() {
-    await fetch("/api/v1/auth/logout", { method: "POST", credentials: "include" });
+    await fetch(apiUrl("/api/v1/auth/logout"), { method: "POST", credentials: "include" });
     router.replace("/admin/login");
   }
 

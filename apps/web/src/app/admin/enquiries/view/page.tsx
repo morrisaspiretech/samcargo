@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { AdminShell } from "@/components/AdminShell";
+import { apiUrl } from "@/lib/api-url";
 import {
   CARGO_TYPE_LABELS,
   ENQUIRY_STATUS_LABELS,
@@ -58,7 +59,9 @@ function EnquiryDetailContent({ id }: { id: string }) {
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
-    const res = await fetch(`/api/v1/admin/enquiries/${id}`, { credentials: "include" });
+    const res = await fetch(apiUrl(`/api/v1/admin/enquiries/${encodeURIComponent(id)}`), {
+      credentials: "include",
+    });
     if (res.ok) {
       const body = (await res.json()) as EnquiryDetail;
       setData(body);
@@ -74,7 +77,7 @@ function EnquiryDetailContent({ id }: { id: string }) {
   async function handleUpdate(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    await fetch(`/api/v1/admin/enquiries/${id}`, {
+    await fetch(apiUrl(`/api/v1/admin/enquiries/${encodeURIComponent(id)}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -90,7 +93,7 @@ function EnquiryDetailContent({ id }: { id: string }) {
   async function handleAddNote(e: React.FormEvent) {
     e.preventDefault();
     if (!newNote.trim()) return;
-    await fetch(`/api/v1/admin/enquiries/${id}/notes`, {
+    await fetch(apiUrl(`/api/v1/admin/enquiries/${encodeURIComponent(id)}/notes`), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -288,7 +291,26 @@ function EnquiryDetailContent({ id }: { id: string }) {
   );
 }
 
+function AdminEnquiryQueryView() {
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+  if (!id) {
+    return (
+      <div className="rounded-xl border border-[#D8E0EB] bg-white p-6 text-sm text-[#4E5968]">
+        No enquiry selected.{" "}
+        <Link href="/admin/enquiries" className="font-semibold text-[#0B2348] underline">
+          Return to Enquiries
+        </Link>
+      </div>
+    );
+  }
+  return <AdminShell>{() => <EnquiryDetailContent id={id} />}</AdminShell>;
+}
+
 export default function AdminEnquiryDetailPage() {
-  const params = useParams<{ id: string }>();
-  return <AdminShell>{() => <EnquiryDetailContent id={params.id} />}</AdminShell>;
+  return (
+    <Suspense fallback={<p className="p-6 text-sm text-[#4E5968]">Loading enquiry...</p>}>
+      <AdminEnquiryQueryView />
+    </Suspense>
+  );
 }

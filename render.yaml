@@ -1,0 +1,44 @@
+# Render Blueprint — SAM KN CARGO
+# Currently configured for TEMPORARY Static Site deployment of @samkn/web.
+# When ready to upgrade to a full-stack Web Service + API + PostgreSQL on Render,
+# replace or uncomment the Web Service / PostgreSQL setup documented in docs/render-deploy.md.
+
+services:
+  - type: web
+    name: sam-kn-cargo-web
+    runtime: static
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @samkn/web build:static
+    staticPublishPath: apps/web/out
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: STATIC_EXPORT
+        value: "true"
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://sam-kn-cargo-web.onrender.com
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: redirect
+        source: /request-a-quote
+        destination: /quote/
+      - type: redirect
+        source: /track-shipment
+        destination: /tracking/
+      - type: redirect
+        source: /insights
+        destination: /resources/
+      - type: redirect
+        source: /privacy
+        destination: /privacy-policy/
+      - type: redirect
+        source: /services/import
+        destination: /services/import-clearance/
+      - type: redirect
+        source: /services/export
+        destination: /services/export-clearance/

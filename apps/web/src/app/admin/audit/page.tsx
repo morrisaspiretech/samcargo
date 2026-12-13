@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { AdminShell } from "@/components/AdminShell";
 import { formatNairobiDateTime } from "@samkn/shared";
+import { apiUrl } from "@/lib/api-url";
 
 interface AuditRow {
   id: string;
@@ -16,7 +17,7 @@ function AuditContent() {
   const [items, setItems] = useState<AuditRow[]>([]);
 
   useEffect(() => {
-    fetch("/api/v1/admin/audit-logs", { credentials: "include" })
+    fetch(apiUrl("/api/v1/admin/audit-logs"), { credentials: "include" })
       .then(async (res) => {
         if (!res.ok) return;
         const body = (await res.json()) as { items: AuditRow[] };

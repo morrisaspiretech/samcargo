@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AdminShell } from "@/components/AdminShell";
 import { ENQUIRY_STATUS_LABELS, SERVICE_TYPE_LABELS, type EnquiryStatus, type ServiceType } from "@samkn/contracts";
 import { formatNairobiDateTime } from "@samkn/shared";
+import { apiUrl } from "@/lib/api-url";
 
 interface DashboardData {
   counts: {
@@ -35,7 +36,7 @@ function DashboardContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/v1/admin/dashboard", { credentials: "include" })
+    fetch(apiUrl("/api/v1/admin/dashboard"), { credentials: "include" })
       .then(async (res) => {
         if (!res.ok) throw new Error("Failed to load dashboard.");
         return (await res.json()) as DashboardData;
@@ -156,7 +157,7 @@ function DashboardContent() {
                 >
                   <div>
                     <Link
-                      href={`/admin/enquiries/${ev.enquiryId}`}
+                      href={`/admin/enquiries/view?id=${encodeURIComponent(ev.enquiryId)}`}
                       className="font-semibold text-[#0B2348] hover:underline"
                     >
                       {ev.eventType}

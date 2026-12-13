@@ -9,6 +9,7 @@ import {
 } from "@samkn/contracts";
 import { formatNairobiDateTime } from "@samkn/shared";
 import { CheckCircle2, Clock, Phone, Search, AlertCircle } from "lucide-react";
+import { apiUrl } from "@/lib/api-url";
 
 interface TrackingLookupResponse {
   referenceNumber: string;
@@ -42,15 +43,19 @@ export function TrackingLookupForm({ config }: { config: SiteSettingsPublic }) {
     setResult(null);
 
     try {
-      const res = await fetch("/api/v1/tracking/lookup", {
+      const res = await fetch(apiUrl("/api/v1/tracking/lookup"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ referenceNumber: referenceNumber.trim() }),
       });
 
-      const body = (await res.json()) as TrackingLookupResponse & { error?: string };
+      const body = (await res.json().catch(() => ({}))) as TrackingLookupResponse & { error?: string };
       if (!res.ok) {
-        setError(body.error ?? "No matching shipment record was found.");
+        const fallbackNote =
+          res.status === 404 || res.status === 405
+            ? `Live shipment lookup requires our backend API service. Please call ${config.phoneDisplay} with your B/L or reference number.`
+            : "No matching shipment record was found.";
+        setError(body.error ?? fallbackNote);
         return;
       }
       setResult(body);

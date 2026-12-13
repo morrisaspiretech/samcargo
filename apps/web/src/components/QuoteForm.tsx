@@ -19,6 +19,7 @@ import {
 import { buildWhatsAppUrl } from "@samkn/shared";
 import { CheckCircle2, MessageCircle, Phone, AlertCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { apiUrl } from "@/lib/api-url";
 
 const DOCUMENT_OPTIONS = [
   "Commercial Invoice",
@@ -160,13 +161,13 @@ export function QuoteForm({
     setSubmitError(null);
 
     try {
-      const res = await fetch("/api/v1/quotes", {
+      const res = await fetch(apiUrl("/api/v1/quotes"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
 
-      const body = (await res.json()) as {
+      const body = (await res.json().catch(() => ({}))) as {
         publicReference?: string;
         message?: string;
         error?: string;
@@ -177,7 +178,11 @@ export function QuoteForm({
         if (body.fieldErrors) {
           setFieldErrors(body.fieldErrors);
         }
-        setSubmitError(body.error ?? "Unable to submit enquiry right now. Please call us directly.");
+        const fallbackNote =
+          res.status === 404 || res.status === 405
+            ? `Online quote submission requires our backend API service. Please call ${config.phoneDisplay} or use WhatsApp for immediate Mombasa clearance assistance.`
+            : "Unable to submit enquiry right now. Please call us directly.";
+        setSubmitError(body.error ?? fallbackNote);
         setTimeout(() => errorSummaryRef.current?.focus(), 0);
         return;
       }

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { CreateCareerApplicationSchema } from "@samkn/contracts";
 import { CheckCircle2, AlertCircle } from "lucide-react";
+import { apiUrl } from "@/lib/api-url";
 
 const OPEN_POSITIONS = [
   "Clearing & Forwarding Manager",
@@ -50,14 +51,21 @@ export function CareersApplyForm() {
     setError(null);
 
     try {
-      const res = await fetch("/api/v1/careers/apply", {
+      const res = await fetch(apiUrl("/api/v1/careers/apply"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-      const body = (await res.json()) as { publicReference?: string; error?: string };
+      const body = (await res.json().catch(() => ({}))) as {
+        publicReference?: string;
+        error?: string;
+      };
       if (!res.ok) {
-        setError(body.error ?? "Could not submit application.");
+        const fallbackNote =
+          res.status === 404 || res.status === 405
+            ? "Online career submissions require our backend API service. Please call 0797577032 for recruitment enquiries."
+            : "Could not submit application.";
+        setError(body.error ?? fallbackNote);
         return;
       }
       setSubmittedRef(body.publicReference ?? "APP-RECEIVED");

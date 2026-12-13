@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev --turbopack -p 3000",
     "build": "next build",
+    "build:static": "node -e \"process.env.STATIC_EXPORT='true'; require('child_process').execSync('pnpm build', {stdio:'inherit'})\"",
     "start": "next start -p 3000",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",

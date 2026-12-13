@@ -6,6 +6,8 @@ import {
 } from "@/lib/site-config";
 import { SERVICE_DEFINITIONS } from "@/lib/services-data";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [config, articles] = await Promise.all([
     fetchPublicSiteConfig(),

@@ -11,6 +11,7 @@ import {
   type ServiceType,
 } from "@samkn/contracts";
 import { formatNairobiDateTime } from "@samkn/shared";
+import { apiUrl } from "@/lib/api-url";
 
 interface EnquiryRow {
   id: string;
@@ -36,7 +37,7 @@ function EnquiriesListContent() {
     const params = new URLSearchParams();
     if (statusFilter) params.set("status", statusFilter);
     if (search.trim()) params.set("q", search.trim());
-    const res = await fetch(`/api/v1/admin/enquiries?${params.toString()}`, {
+    const res = await fetch(apiUrl(`/api/v1/admin/enquiries?${params.toString()}`), {
       credentials: "include",
     });
     if (res.ok) {
@@ -59,7 +60,7 @@ function EnquiriesListContent() {
           <p className="text-sm text-[#4E5968]">{total} total enquiry record(s)</p>
         </div>
         <a
-          href="/api/v1/admin/enquiries/export.csv"
+          href={apiUrl("/api/v1/admin/enquiries/export.csv")}
           className="inline-flex min-h-[40px] items-center justify-center rounded-md border border-[#0B2348] bg-white px-4 py-2 text-sm font-semibold text-[#0B2348] hover:bg-[#F2F5F9]"
         >
           Export CSV
@@ -147,7 +148,7 @@ function EnquiriesListContent() {
                   </td>
                   <td className="px-4 py-3">
                     <Link
-                      href={`/admin/enquiries/${item.id}`}
+                      href={`/admin/enquiries/view?id=${encodeURIComponent(item.id)}`}
                       className="font-semibold text-[#0B2348] underline"
                     >
                       Open

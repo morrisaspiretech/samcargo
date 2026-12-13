@@ -6,13 +6,14 @@ import {
   OWNER_VERIFICATION_CHECKLIST,
   type SiteSettingsPublic,
 } from "@samkn/contracts";
+import { apiUrl } from "@/lib/api-url";
 
 function SettingsContent() {
   const [settings, setSettings] = useState<SiteSettingsPublic | null>(null);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/v1/admin/settings", { credentials: "include" })
+    fetch(apiUrl("/api/v1/admin/settings"), { credentials: "include" })
       .then(async (res) => {
         if (!res.ok) return;
         const body = (await res.json()) as { settings: SiteSettingsPublic };
@@ -24,7 +25,7 @@ function SettingsContent() {
     e.preventDefault();
     if (!settings) return;
     setSavedMsg(null);
-    const res = await fetch("/api/v1/admin/settings", {
+    const res = await fetch(apiUrl("/api/v1/admin/settings"), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
